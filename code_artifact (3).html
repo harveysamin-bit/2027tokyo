@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 東京自由行｜東京・川越・鎌倉・箱根</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif TC & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 引入 Phosphor Icons (極簡線條圖示) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F9F7F2',
+                        card: '#FFFFFF',
+                        ink: '#2F3437',
+                        muted: '#777777',
+                        sage: '#7C9082',
+                        'sage-dark': '#617366',
+                        'sage-light': '#EEF1EF',
+                        wood: '#D4C5B9',
+                        'wood-light': '#F0EAE4',
+                        borderline: '#E6E0D8',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F7F2;
+            color: #2F3437;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* 隱藏水平捲軸但保留滑動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 淡入動畫 */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 時間軸連接線 */
+        .timeline-line {
+            position: absolute;
+            left: 19px;
+            top: 28px;
+            bottom: -16px;
+            width: 1px;
+            background-color: #E6E0D8;
+        }
+        .timeline-item:last-child .timeline-line {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sage-light selection:text-sage-dark">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <!-- 標題區 -->
+                <div>
+                    <p class="text-[11px] tracking-[0.2em] text-sage uppercase font-medium">Japan Travel Journal</p>
+                    <h1 class="font-serif text-xl sm:text-2xl font-semibold text-ink tracking-wide mt-0.5">
+                        2027 東京自由行 <span class="text-sm font-sans font-normal text-muted ml-1">2/13 – 2/18</span>
+                    </h1>
+                </div>
+                <!-- 主分頁切換 (行程 / 航班住宿 / 待辦 / 記帳) -->
+                <nav class="flex items-center overflow-x-auto no-scrollbar bg-wood-light/60 p-1 rounded-full border border-borderline self-start sm:self-auto max-w-full">
+                    <button onclick="switchMainTab('itinerary')" id="nav-itinerary" class="nav-btn whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-ink shadow-sm flex items-center gap-1.5">
+                        <i class="ph ph-map-trifold"></i> 行程表
+                    </button>
+                    <button onclick="switchMainTab('booking')" id="nav-booking" class="nav-btn whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-muted hover:text-ink flex items-center gap-1.5">
+                        <i class="ph ph-airplane-tilt"></i> 航班＆住宿
+                    </button>
+                    <button onclick="switchMainTab('todo')" id="nav-todo" class="nav-btn whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-muted hover:text-ink flex items-center gap-1.5">
+                        <i class="ph ph-check-square"></i> 待辦清單
+                    </button>
+                    <button onclick="switchMainTab('shopping')" id="nav-shopping" class="nav-btn whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-muted hover:text-ink flex items-center gap-1.5">
+                        <i class="ph ph-shopping-bag"></i> 戰利品
+                    </button>
+                    <button onclick="switchMainTab('budget')" id="nav-budget" class="nav-btn whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-muted hover:text-ink flex items-center gap-1.5">
+                        <i class="ph ph-wallet"></i> 匯率記帳
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== 1. 行程表分頁 ==================== -->
+        <section id="tab-itinerary" class="fade-in">
+            <!-- 日期切換籤 (橫向滑動) -->
+            <div class="flex overflow-x-auto no-scrollbar gap-2.5 pb-3 mb-6" id="day-tabs">
+                <!-- 由 JS 動態生成 -->
+            </div>
+
+            <!-- 當日標題與新增按鈕 -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-borderline">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-medium text-sage bg-sage-light px-2.5 py-1 rounded-full mb-2">
+                        <i class="ph ph-calendar-blank"></i>
+                        <span id="current-day-date">2027/02/13 (週六)</span>
+                    </div>
+                    <h2 id="current-day-theme" class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-wide">
+                        抵達東京
+                    </h2>
+                </div>
+                <button onclick="openItemModal()" class="inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors shadow-sm self-start sm:self-auto">
+                    <i class="ph ph-plus text-base"></i> 新增行程
+                </button>
+            </div>
+
+            <!-- 時間軸列表 -->
+            <div id="timeline-container" class="space-y-4">
+                <!-- 由 JS 動態生成 -->
+            </div>
+        </section>
+
+        <!-- ==================== 1.5 航班＆住宿分頁 ==================== -->
+        <section id="tab-booking" class="hidden fade-in">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div>
+                    <h2 class="font-serif text-2xl font-semibold text-ink mb-1">航班與住宿資訊</h2>
+                    <p class="text-sm text-muted">日本航空來回航班與淺草 Other Space 酒店 5 晚訂房明細。</p>
+                </div>
+
+                <!-- 航班資訊區 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 去程航班 -->
+                    <div class="bg-white rounded-2xl p-6 border border-borderline shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-sage-light text-sage-dark px-2.5 py-1 rounded-full">
+                                <i class="ph ph-airplane-takeoff"></i> 去程航班
+                            </span>
+                            <span class="text-xs text-muted font-medium">2027/02/13 (週六)</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <div class="text-left">
+                                <div class="font-serif text-2xl font-semibold text-ink">13:30</div>
+                                <div class="text-sm font-medium text-ink mt-0.5">TPE 桃園機場</div>
+                                <div class="text-xs text-muted">第二航廈 (T2)</div>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center px-2">
+                                <span class="text-[11px] text-muted mb-1">3h 5m</span>
+                                <div class="w-full flex items-center">
+                                    <div class="h-px bg-borderline flex-1"></div>
+                                    <i class="ph ph-airplane text-sage text-sm mx-1.5 rotate-90"></i>
+                                    <div class="h-px bg-borderline flex-1"></div>
+                                </div>
+                                <span class="text-[11px] text-sage-dark font-medium mt-1">直飛</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-serif text-2xl font-semibold text-ink">17:35</div>
+                                <div class="text-sm font-medium text-ink mt-0.5">NRT 成田機場</div>
+                                <div class="text-xs text-muted">第二航廈 (T2)</div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-borderline/80 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                            <span class="font-medium text-ink">日本航空 JL8664</span>
+                            <span>波音 787-8 · 經濟艙 Q</span>
+                        </div>
+                    </div>
+
+                    <!-- 回程航班 -->
+                    <div class="bg-white rounded-2xl p-6 border border-borderline shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-wood-light text-ink px-2.5 py-1 rounded-full">
+                                <i class="ph ph-airplane-landing"></i> 回程航班
+                            </span>
+                            <span class="text-xs text-muted font-medium">2027/02/18 (週四)</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <div class="text-left">
+                                <div class="font-serif text-2xl font-semibold text-ink">18:05</div>
+                                <div class="text-sm font-medium text-ink mt-0.5">NRT 成田機場</div>
+                                <div class="text-xs text-muted">第二航廈 (T2)</div>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center px-2">
+                                <span class="text-[11px] text-muted mb-1">4h 10m</span>
+                                <div class="w-full flex items-center">
+                                    <div class="h-px bg-borderline flex-1"></div>
+                                    <i class="ph ph-airplane text-wood text-sm mx-1.5 rotate-90"></i>
+                                    <div class="h-px bg-borderline flex-1"></div>
+                                </div>
+                                <span class="text-[11px] text-muted font-medium mt-1">直飛</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-serif text-2xl font-semibold text-ink">21:15</div>
+                                <div class="text-sm font-medium text-ink mt-0.5">TPE 桃園機場</div>
+                                <div class="text-xs text-muted">第二航廈 (T2)</div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-borderline/80 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                            <span class="font-medium text-ink">日本航空 JL809</span>
+                            <span>波音 767 · 經濟艙 N</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 住宿飯店資訊卡 -->
+                <div class="bg-white rounded-2xl border border-borderline overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                    <div class="p-6 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-sage-light text-sage-dark px-2.5 py-1 rounded-full mb-2.5">
+                                    <i class="ph ph-bed"></i> 連續入住 5 晚（2/13 – 2/18）
+                                </span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">淺草 Other Space 酒店</h3>
+                                <p class="text-sm text-muted mt-0.5">Other Space Asakusa</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="copyText('3 Chome-4-10 Asakusa, 台東區, 東京, 日本', '已複製飯店地址')"
+                                    class="inline-flex items-center gap-1.5 text-xs font-medium bg-paper hover:bg-wood-light/70 text-ink border border-borderline px-3.5 py-2 rounded-full transition-colors">
+                                    <i class="ph ph-copy"></i> 複製地址
+                                </button>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Other+Space+Asakusa+3+Chome-4-10+Asakusa" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 text-xs font-medium bg-sage hover:bg-sage-dark text-white px-3.5 py-2 rounded-full transition-colors">
+                                    <i class="ph ph-navigation-arrow"></i> Google Maps
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 地址與聯絡方式 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-sm">
+                            <div class="flex items-start gap-2.5 bg-paper/80 rounded-xl p-3.5 border border-borderline/60">
+                                <i class="ph ph-map-pin text-sage text-lg mt-0.5 flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-[11px] text-muted mb-0.5">飯店地址</div>
+                                    <div class="text-ink">3 Chome-4-10 Asakusa, 台東區, 東京, 日本</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2.5 bg-paper/80 rounded-xl p-3.5 border border-borderline/60">
+                                <i class="ph ph-phone text-sage text-lg mt-0.5 flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-[11px] text-muted mb-0.5">聯絡電話</div>
+                                    <a href="tel:+81358089286" class="text-ink hover:text-sage-dark underline decoration-borderline underline-offset-2">+81-3-58089286</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 房型與設施 -->
+                        <div class="mb-6">
+                            <h4 class="text-xs font-medium text-muted uppercase tracking-wider mb-3">房型資訊</h4>
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="px-3 py-1.5 rounded-full bg-paper border border-borderline text-ink font-medium">高級雙人房 × 1 間</span>
+                                <span class="px-3 py-1.5 rounded-full bg-paper border border-borderline text-ink">2 位成人</span>
+                                <span class="px-3 py-1.5 rounded-full bg-paper border border-borderline text-ink">1 張雙人床</span>
+                                <span class="px-3 py-1.5 rounded-full bg-paper border border-borderline text-ink">免費 WiFi</span>
+                                <span class="px-3 py-1.5 rounded-full bg-paper border border-borderline text-ink">禁菸</span>
+                                <span class="px-3 py-1.5 rounded-full bg-paper border border-borderline text-ink">不含餐食</span>
+                            </div>
+                        </div>
+
+                        <!-- 價格明細 -->
+                        <div class="border-t border-borderline pt-5">
+                            <h4 class="text-xs font-medium text-muted uppercase tracking-wider mb-3">總價明細（5 晚）</h4>
+                            <div class="space-y-2 text-sm max-w-sm">
+                                <div class="flex justify-between text-muted">
+                                    <span>5 晚房費</span>
+                                    <span class="font-mono text-ink">TWD 15,106</span>
+                                </div>
+                                <div class="flex justify-between text-muted">
+                                    <span>營業稅＆服務費</span>
+                                    <span class="font-mono text-ink">TWD 1,511</span>
+                                </div>
+                                <div class="flex justify-between text-sage-dark">
+                                    <span>折扣碼優惠</span>
+                                    <span class="font-mono">- TWD 600</span>
+                                </div>
+                                <div class="flex justify-between items-baseline pt-2.5 mt-2 border-t border-borderline">
+                                    <span class="font-medium text-ink">實付總額</span>
+                                    <span class="font-serif text-xl font-semibold text-ink">TWD 16,017</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 預約與待辦清單分頁 ==================== -->
+        <section id="tab-todo" class="hidden fade-in">
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-6">
+                    <h2 class="font-serif text-2xl font-semibold text-ink mb-1">行前預約與待辦清單</h2>
+                    <p class="text-sm text-muted">追蹤餐廳開放預約、交通票券與出發前準備進度。</p>
+                </div>
+
+                <!-- 進度條卡片 -->
+                <div class="bg-white rounded-2xl p-5 border border-borderline mb-6 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                    <div class="flex items-center justify-between text-sm mb-2.5">
+                        <span class="font-medium text-ink">準備完成度</span>
+                        <span id="todo-progress-text" class="text-sage font-medium">0 / 0 (0%)</span>
+                    </div>
+                    <div class="w-full bg-wood-light rounded-full h-2.5 overflow-hidden">
+                        <div id="todo-progress-bar" class="bg-sage h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- 新增待辦表單 -->
+                <form onsubmit="addTodo(event)" class="flex gap-2 mb-6">
+                    <input type="text" id="todo-input" placeholder="新增待辦項目，例如：預約澀谷 Sky 門票..." required
+                        class="flex-1 bg-white border border-borderline rounded-xl px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage">
+                    <button type="submit" class="bg-sage hover:bg-sage-dark text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5">
+                        <i class="ph ph-plus"></i> 新增
+                    </button>
+                </form>
+
+                <!-- 待辦列表 -->
+                <div id="todo-list" class="space-y-2.5">
+                    <!-- 由 JS 動態生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2.5 戰利品清單分頁 ==================== -->
+        <section id="tab-shopping" class="hidden fade-in">
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-6">
+                    <h2 class="font-serif text-2xl font-semibold text-ink mb-1">戰利品與採買清單</h2>
+                    <p class="text-sm text-muted">記錄想買的限定周邊、手工藝材料、藥妝與伴手禮，隨時掌握採買進度。</p>
+                </div>
+
+                <!-- 採買統計卡片 -->
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-borderline shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                        <p class="text-xs text-muted mb-1">已買到 / 總數</p>
+                        <p id="shopping-count-text" class="font-serif text-2xl font-semibold text-ink">0 / 0</p>
+                    </div>
+                    <div class="bg-sage-light/60 rounded-2xl p-4 sm:p-5 border border-sage/20">
+                        <p class="text-xs text-sage-dark mb-1">預計採買金額 (JPY)</p>
+                        <p id="shopping-budget-text" class="font-serif text-2xl font-semibold text-sage-dark">¥ 0</p>
+                    </div>
+                </div>
+
+                <!-- 新增戰利品表單 -->
+                <form onsubmit="addShoppingItem(event)" class="bg-white rounded-2xl p-5 border border-borderline mb-6 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-5">
+                            <label class="block text-xs text-muted mb-1">品項名稱</label>
+                            <input type="text" id="shop-name" placeholder="例如：川越限定吉伊卡哇吊飾" required
+                                class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs text-muted mb-1">分類</label>
+                            <select id="shop-category" class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                                <option value="吉伊卡哇">吉伊卡哇</option>
+                                <option value="手工藝">手工藝</option>
+                                <option value="藥妝">藥妝</option>
+                                <option value="伴手禮">伴手禮</option>
+                                <option value="服飾">服飾</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-xs text-muted mb-1">預計購買地點</label>
+                            <input type="text" id="shop-store" placeholder="例如：Okadaya / 鎌倉店"
+                                class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-xs text-muted mb-1">預估單價 (JPY，選填)</label>
+                            <input type="number" id="shop-price" min="0" step="any" placeholder="0"
+                                class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                        </div>
+                        <div class="sm:col-span-8">
+                            <label class="block text-xs text-muted mb-1">圖片網址（選填，貼上圖片連結即可預覽）</label>
+                            <input type="url" id="shop-image" placeholder="https://..."
+                                class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                        </div>
+                        <div class="sm:col-span-10">
+                            <label class="block text-xs text-muted mb-1">備註或商品連結（選填）</label>
+                            <input type="text" id="shop-note" placeholder="顏色、尺寸或幫誰代購..."
+                                class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                        </div>
+                        <div class="sm:col-span-2 flex items-end">
+                            <button type="submit" class="w-full bg-sage hover:bg-sage-dark text-white text-sm font-medium py-2 rounded-xl transition-colors flex items-center justify-center gap-1">
+                                <i class="ph ph-plus"></i> 加入
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- 戰利品列表 -->
+                <div id="shopping-list" class="space-y-2.5">
+                    <!-- 由 JS 動態生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 匯率與記帳分頁 ==================== -->
+        <section id="tab-budget" class="hidden fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="font-serif text-2xl font-semibold text-ink mb-1">旅費記帳與匯率換算</h2>
+                        <p class="text-sm text-muted">記錄日圓或台幣開銷，自動依自訂匯率即時換算總額。</p>
+                    </div>
+                    <!-- 自訂匯率設定 -->
+                    <div class="flex items-center gap-2 bg-white border border-borderline rounded-full px-4 py-2 text-sm self-start sm:self-auto">
+                        <i class="ph ph-currency-jpy text-sage text-base"></i>
+                        <span class="text-muted">1 JPY =</span>
+                        <input type="number" step="0.001" id="exchange-rate-input" value="0.215" onchange="updateExchangeRate(this.value)"
+                            class="w-16 text-center font-medium text-ink bg-paper border border-borderline rounded-md py-0.5 focus:outline-none focus:border-sage">
+                        <span class="text-muted">TWD</span>
+                    </div>
+                </div>
+
+                <!-- 總花費統計卡片 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white rounded-2xl p-6 border border-borderline shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                        <p class="text-xs tracking-wider text-muted uppercase mb-1">總花費預估 (台幣 TWD)</p>
+                        <p class="font-serif text-3xl font-semibold text-ink" id="total-twd">NT$ 0</p>
+                    </div>
+                    <div class="bg-sage-light/60 rounded-2xl p-6 border border-sage/20">
+                        <p class="text-xs tracking-wider text-sage-dark uppercase mb-1">總花費換算 (日圓 JPY)</p>
+                        <p class="font-serif text-3xl font-semibold text-sage-dark" id="total-jpy">¥ 0</p>
+                    </div>
+                </div>
+
+                <!-- 新增消費表單 -->
+                <form onsubmit="addExpense(event)" class="bg-white rounded-2xl p-5 border border-borderline mb-6 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-4">
+                            <label class="block text-xs text-muted mb-1">消費項目</label>
+                            <input type="text" id="exp-title" placeholder="例如：一蘭拉麵、西瓜卡加值" required
+                                class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs text-muted mb-1">分類</label>
+                            <select id="exp-category" class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                                <option value="餐飲">餐飲美食</option>
+                                <option value="交通">交通票券</option>
+                                <option value="購物">購物伴手禮</option>
+                                <option value="住宿">住宿飯店</option>
+                                <option value="景點">景點門票</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs text-muted mb-1">金額</label>
+                            <div class="flex">
+                                <input type="number" id="exp-amount" min="1" step="any" placeholder="0" required
+                                    class="w-full bg-paper border border-borderline rounded-l-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                                <select id="exp-currency" class="bg-wood-light border border-l-0 border-borderline rounded-r-xl px-2 py-2 text-xs font-medium text-ink focus:outline-none">
+                                    <option value="JPY">JPY</option>
+                                    <option value="TWD">TWD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2 flex items-end">
+                            <button type="submit" class="w-full bg-sage hover:bg-sage-dark text-white text-sm font-medium py-2 rounded-xl transition-colors flex items-center justify-center gap-1">
+                                <i class="ph ph-plus"></i> 記帳
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- 消費紀錄列表 -->
+                <div class="bg-white rounded-2xl border border-borderline overflow-hidden">
+                    <div class="px-5 py-3.5 bg-paper/60 border-b border-borderline flex items-center justify-between text-xs font-medium text-muted">
+                        <span>消費明細</span>
+                        <span id="expense-count">0 筆紀錄</span>
+                    </div>
+                    <div id="expense-list" class="divide-y divide-borderline">
+                        <!-- 由 JS 動態生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾與備份操作列 -->
+    <footer class="border-t border-borderline bg-paper mt-auto py-6">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <p class="font-serif tracking-wide">2027 日本自由行手札 · 所有資料皆自動儲存於您的瀏覽器</p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="exportData()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-borderline bg-white hover:bg-wood-light/50 text-ink transition-colors">
+                    <i class="ph ph-download-simple"></i> 匯出 JSON
+                </button>
+                <label class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-borderline bg-white hover:bg-wood-light/50 text-ink transition-colors cursor-pointer">
+                    <i class="ph ph-upload-simple"></i> 匯入 JSON
+                    <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                </label>
+                <button onclick="openResetModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-borderline bg-white hover:border-red-300 hover:text-red-600 text-muted transition-colors">
+                    <i class="ph ph-arrow-counter-clockwise"></i> 重設預設值
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== Modal：新增 / 編輯行程 ==================== -->
+    <div id="item-modal" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-borderline shadow-xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-title" class="font-serif text-lg font-semibold text-ink">新增行程</h3>
+                <button onclick="closeItemModal()" class="text-muted hover:text-ink p-1 rounded-full">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="saveItem(event)" class="space-y-4">
+                <input type="hidden" id="item-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-muted mb-1">日期</label>
+                        <select id="item-day" class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                            <!-- 由 JS 填入 -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-muted mb-1">時間</label>
+                        <input type="time" id="item-time" required class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-muted mb-1">類型</label>
+                    <select id="item-type" class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                        <option value="景點">景點</option>
+                        <option value="交通">交通</option>
+                        <option value="餐飲">餐飲</option>
+                        <option value="住宿">住宿</option>
+                        <option value="購物">購物</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-muted mb-1">行程標題</label>
+                    <input type="text" id="item-title" placeholder="例如：淺草寺參拜與仲見世通" required class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div>
+                    <label class="block text-xs text-muted mb-1">地點（用於 Google Maps 導航）</label>
+                    <input type="text" id="item-location" placeholder="例如：淺草寺 東京" required class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div>
+                    <label class="block text-xs text-muted mb-1">備註（選填）</label>
+                    <textarea id="item-note" rows="2" placeholder="預約編號、必吃推薦或交通注意事項..." class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-xl text-sm text-muted hover:bg-paper transition-colors">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-medium bg-sage hover:bg-sage-dark text-white transition-colors">儲存行程</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== Modal：確認重設資料 ==================== -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-borderline shadow-xl fade-in">
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">重設所有資料？</h3>
+            <p class="text-sm text-muted mb-5">這將會清除您目前編輯的行程、待辦事項與記帳紀錄，並還原成預設的 2027 日本自由行範本。</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm text-muted hover:bg-paper transition-colors">取消</button>
+                <button onclick="confirmReset()" class="px-4 py-2 rounded-xl text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition-colors">確定重設</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Modal：放大檢視戰利品照片 (給店員看) ==================== -->
+    <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer">
+        <div class="relative max-w-lg w-full bg-white rounded-2xl p-3 shadow-2xl fade-in cursor-default" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-borderline">
+                <h3 id="image-modal-title" class="font-serif text-base font-semibold text-ink truncate">商品照片</h3>
+                <button onclick="closeImageModal()" class="text-muted hover:text-ink p-1 rounded-full">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+            <img id="image-modal-src" src="" alt="戰利品放大圖" class="w-full max-h-[70vh] object-contain rounded-xl bg-paper">
+        </div>
+    </div>
+
+    <!-- ==================== Modal：編輯戰利品 ==================== -->
+    <div id="shopping-edit-modal" class="fixed inset-0 z-50 hidden bg-black/30 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-borderline shadow-xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg font-semibold text-ink">編輯戰利品</h3>
+                <button onclick="closeShoppingEditModal()" class="text-muted hover:text-ink p-1 rounded-full">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="saveShoppingEdit(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-shop-id">
+                <div>
+                    <label class="block text-xs text-muted mb-1">品項名稱</label>
+                    <input type="text" id="edit-shop-name" required class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-muted mb-1">分類</label>
+                        <select id="edit-shop-category" class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                            <option value="吉伊卡哇">吉伊卡哇</option>
+                            <option value="手工藝">手工藝</option>
+                            <option value="藥妝">藥妝</option>
+                            <option value="伴手禮">伴手禮</option>
+                            <option value="服飾">服飾</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-muted mb-1">預估單價 (JPY)</label>
+                        <input type="number" id="edit-shop-price" min="0" step="any" class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-muted mb-1">預計購買地點</label>
+                    <input type="text" id="edit-shop-store" class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div>
+                    <label class="block text-xs text-muted mb-1">圖片網址（貼上即可更新縮圖）</label>
+                    <input type="url" id="edit-shop-image" placeholder="https://..." class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div>
+                    <label class="block text-xs text-muted mb-1">商品連結（選填）</label>
+                    <input type="url" id="edit-shop-url" placeholder="https://..." class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div>
+                    <label class="block text-xs text-muted mb-1">備註（選填）</label>
+                    <textarea id="edit-shop-note" rows="2" class="w-full bg-paper border border-borderline rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeShoppingEditModal()" class="px-4 py-2 rounded-xl text-sm text-muted hover:bg-paper transition-colors">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-medium bg-sage hover:bg-sage-dark text-white transition-colors">儲存修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 輕量提示訊息 (Toast) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg transition-all duration-300">
+        訊息內容
+    </div>
+
+    <!-- JavaScript 核心邏輯 -->
+    <script>
+        const STORAGE_KEY = 'japan_trip_2027_minimal_v2';
+
+        // 預設初始資料 (2027/02/13 - 02/18 東京、川越、鎌倉、箱根)
+        const DEFAULT_DATA = {
+            exchangeRate: 0.215,
+            days: [
+                {
+                    id: 'day1',
+                    shortDate: '2/13',
+                    weekday: '週六',
+                    fullDate: '2027/02/13 (週六)',
+                    theme: '抵達東京',
+                    items: [
+                        { id: 'd1-1', time: '13:30', type: '交通', title: '台北桃園 T2 起飛（JL8664）', location: '桃園國際機場第二航廈', note: '日本航空 JL8664｜波音 787-8 經濟艙 Q，航程 3h5m。建議提前 2.5 小時辦理登機。' },
+                        { id: 'd1-2', time: '17:35', type: '交通', title: '抵達成田機場 T2', location: '成田機場第二航廈', note: '辦理入境手續、領取行李並啟用網路，準備搭乘 Skyliner 或 Access 特急前往淺草。' },
+                        { id: 'd1-3', time: '19:30', type: '住宿', title: '入住淺草 Other Space 酒店', location: 'Other Space Asakusa, 3 Chome-4-10 Asakusa, Taito City, Tokyo', note: '高級雙人房（5 晚實付 TWD 16,017，禁菸、不含餐食）。電話：+81-3-58089286。' },
+                        { id: 'd1-4', time: '20:15', type: '餐飲', title: '淺草周邊晚餐', location: '淺草 東京', note: '在飯店附近的拉麵店、居酒屋或牛丼店用餐，感受淺草夜晚的寧靜氛圍。' }
+                    ]
+                },
+                {
+                    id: 'day2',
+                    shortDate: '2/14',
+                    weekday: '週日',
+                    fullDate: '2027/02/14 (週日)',
+                    theme: '川越半日遊＆東京市區',
+                    items: [
+                        { id: 'd2-0', time: '07:45', type: '交通', title: '淺草 Other Space 酒店出發 → 川越', location: 'Other Space Asakusa, 3 Chome-4-10 Asakusa, Taito City, Tokyo', note: '從飯店出發前往池袋站轉乘東武東上線（或搭乘地鐵直通）前往川越，建議預留約 1 小時 10 分鐘車程。' },
+                        { id: 'd2-1', time: '09:00', type: '景點', title: '川越冰川神社', location: '川越冰川神社', note: '一早避開人潮，祈求良緣與體驗釣鯛魚御神籤，情人節非常應景。' },
+                        { id: 'd2-2', time: '10:00', type: '景點', title: '小江戶川越・藏造老街 & 時之鐘', location: '川越 時之鐘', note: '漫步江戶時代建築老街，順道逛逛星巴克川越概念店與伴手禮店。' },
+                        { id: 'd2-3', time: '11:00', type: '景點', title: '菓子屋橫丁', location: '菓子屋橫丁 川越', note: '充滿懷舊風情的傳統點心街，品嚐在地番薯甜點與仙貝。' },
+                        { id: 'd2-3b', time: '11:30', type: '購物', title: '吉伊卡哇 MOGUMOGU 本舖 川越店', location: 'ちいかわもぐもぐ本舗 川越店 埼玉県川越市元町2丁目7番9', note: '地址：〒350-0062 埼玉県川越市元町2丁目7番9（菓子屋橫丁一帶）｜營業時間：09:30～17:30（全年無休，實際依官方公告為準）｜交通：從西武新宿線「本川越站」步行約20分／川越市站步行約22分／JR川越站步行約25分，或搭巴士至「札の辻」站步行約2分。' },
+                        { id: 'd2-4', time: '12:30', type: '餐飲', title: '川越午餐', location: '川越站', note: '品嚐川越特色鰻魚飯或在地料理，餐後準備搭車返回東京市區。' },
+                        { id: 'd2-5', time: '14:30', type: '購物', title: '返回東京市區自由行程', location: '池袋站', note: '下午可自由安排池袋（Sunshine City／Chiikawa Park 等）、新宿或原宿逛街。' },
+                        { id: 'd2-6', time: '18:30', type: '餐飲', title: '東京市區晚餐', location: '淺草 東京', note: '享用情人節晚餐，餐後返回淺草 Other Space 酒店休息。' }
+                    ]
+                },
+                {
+                    id: 'day3',
+                    shortDate: '2/15',
+                    weekday: '週一',
+                    fullDate: '2027/02/15 (週一)',
+                    theme: '鎌倉一日遊',
+                    items: [
+                        { id: 'd3-0a', time: '09:00', type: '餐飲', title: 'Ginza Brazil（銀座ブラジル 淺草店）早餐', location: 'Ginza Brazil, 1 Chome-28-2 Asakusa, Taito City, Tokyo 111-0032', note: '營業時間：週五～週二 09:00～15:00（週三、週四公休）。昭和復古喫茶店，就在淺草飯店附近，招牌是現炸豬排三明治！' },
+                        { id: 'd3-0', time: '09:45', type: '交通', title: '淺草出發 → JR 鎌倉站', location: 'Other Space Asakusa, 3 Chome-4-10 Asakusa, Taito City, Tokyo', note: '從淺草站搭車至新橋或東京站，轉乘 JR 橫須賀線直達鎌倉站（車程約 1 小時 15 分）。' },
+                        { id: 'd3-1', time: '11:00', type: '購物', title: '吉伊卡哇 MOGUMOGU 本舖 鎌倉店', location: '神奈川縣鎌倉市小町 2丁目 10-18 二之鳥居大樓 1F', note: '營業時間：10:00～18:00｜2026/12/21 新開幕第 4 號店！主打結合鎌倉大佛、繡球花與湘南元素的限定周邊。JR 鎌倉站步行約 3 分鐘即達。' },
+                        { id: 'd3-2', time: '11:45', type: '景點', title: '小町通商店街 & 鶴岡八幡宮', location: '鶴岡八幡宮 鎌倉', note: '沿著熱鬧的小町通邊走邊吃（抹茶冰淇淋、吻仔魚丼等），再前往參拜鎌倉代表性的鶴岡八幡宮。' },
+                        { id: 'd3-3', time: '13:45', type: '景點', title: '江之電體驗（鎌倉高校前・湘南海岸）', location: '鎌倉高校前站', note: '搭乘懷舊江之電前往鎌倉高校前站欣賞冬季湘南海岸與平交道風景。' },
+                        { id: 'd3-4', time: '15:30', type: '景點', title: '長谷寺 / 鎌倉大佛（選配）', location: '高德院 鎌倉大佛', note: '可視體力與時間安排參觀鎌倉大佛，或直接搭乘江之電前往江之島散步。' },
+                        { id: 'd3-5', time: '17:30', type: '交通', title: '返回東京市區（可順路惠比壽／淺草）', location: 'JR 鎌倉站', note: '搭乘 JR 橫須賀線或湘南新宿線返回東京。晚餐可彈性安排或預留給惠比壽 Peter Luger 牛排！' }
+                    ]
+                },
+                {
+                    id: 'day4',
+                    shortDate: '2/16',
+                    weekday: '週二',
+                    fullDate: '2027/02/16 (週二)',
+                    theme: '箱根一日遊（順時針）',
+                    items: [
+                        { id: 'd4-1', time: '06:45', type: '交通', title: '淺草 Other Space 酒店出發 → 新宿站', location: '新宿站 小田急', note: '從飯店出發前往新宿站小田急線月台，提早 15 分鐘出門，從容買早餐與確認班次。' },
+                        { id: 'd4-2', time: '08:00', type: '交通', title: '浪漫特快 → 箱根湯本 → 登山巴士至元箱根港', location: '元箱根港', note: '依影片順時針玩法：使用箱根周遊券搭浪漫特快到箱根湯本（約 85 分鐘），再轉乘登山巴士直達「元箱根港」（約 35 分鐘）。' },
+                        { id: 'd4-3', time: '10:15', type: '景點', title: '箱根神社 & 和平鳥居', location: '箱根神社', note: '影片第一站！從元箱根港步行前往參拜百年神社，並於蘆之湖畔的水上「和平鳥居」拍照留念。' },
+                        { id: 'd4-4', time: '11:15', type: '餐飲', title: '湖畔 Bakery & Table Hakone', location: 'Bakery & Table Hakone', note: '營業時間：1F 烘焙坊 09:00～17:00（無休）。影片推薦的元箱根港湖畔烘焙坊，可欣賞蘆之湖景享用現烤麵包與咖啡（也可外帶）。' },
+                        { id: 'd4-5', time: '11:50', type: '景點', title: '蘆之湖海賊船（元箱根港 → 桃源台港）', location: '元箱根港', note: '使用箱根周遊券搭乘海賊船橫渡蘆之湖，航程約 25～30 分鐘，晴天可遠眺覆雪的富士山。' },
+                        { id: 'd4-6', time: '12:30', type: '景點', title: '箱根空中纜車 & 大涌谷', location: '大涌谷', note: '從桃源台港搭空中纜車登上大涌谷，欣賞壯觀火山地熱景觀並品嚐名產「黑玉子」。' },
+                        { id: 'd4-7', time: '13:45', type: '餐飲', title: '強羅午餐（豆腐豬排）', location: '強羅站 箱根', note: '⚠️ 營業時間留意：「田むら銀かつ亭 本店」週二僅營業午間 11:00～14:30（最後受理／16:00 打烊，週三公休）。13:45 抵達略緊，建議盡量提早到抽號碼牌，或備好強羅站周邊備案。（搭空中纜車至早雲山，再轉乘登山纜車前往強羅站）' },
+                        { id: 'd4-8', time: '15:00', type: '交通', title: '強羅 → 箱根湯本 → 浪漫特快返回新宿', location: '箱根湯本站', note: '午餐結束後搭乘箱根登山電車返回箱根湯本，再轉乘小田急浪漫特快回新宿站（車程合計約 2 小時）。' },
+                        { id: 'd4-8b', time: '17:30', type: '購物', title: 'Okadaya Shinjuku（新宿オカダヤ 手工藝店）', location: 'オカダヤTFビル 3 Chome-23-17 Shinjuku, Shinjuku City, Tokyo 160-0022', note: '營業時間：10:30 / 11:00～20:30（不定休）｜地址：〒160-0022 東京都新宿区新宿3丁目23-17 オカダヤTFビル（新宿站東口步行約 2 分鐘）。超好逛的毛線、編織、布料與手作材料旗艦店，搭浪漫特快回新宿後順路直接逛！' },
+                        { id: 'd4-9', time: '19:00', type: '餐飲', title: '返回東京市區晚餐＆休息', location: '新宿 東京', note: '可在新宿或返回淺草 Other Space 酒店附近享用晚餐，早點休息。' }
+                    ]
+                },
+                {
+                    id: 'day5',
+                    shortDate: '2/17',
+                    weekday: '週三',
+                    fullDate: '2027/02/17 (週三)',
+                    theme: '東京市區自由行',
+                    items: [
+                        { id: 'd5-0', time: '08:00', type: '餐飲', title: '淺草飯店出發 → Fuglen Asakusa 咖啡廳', location: 'Fuglen Asakusa', note: '營業時間：週一～週四 08:00～21:00（L.O. 20:30）。第一站步行即可抵達超人氣北歐風咖啡廳 Fuglen 淺草店，建議早點來享用晨間咖啡與可頌／鬆餅。' },
+                        { id: 'd5-1', time: '09:00', type: '景點', title: '淺草寺參拜與仲見世通', location: '淺草寺', note: '趁早人潮較少最好拍！參拜完後再前往人形町，省去東側來回折返。' },
+                        { id: 'd5-1b', time: '10:30', type: '景點', title: '小網神社（洗錢辨財天）', location: '小網神社 東京', note: '從淺草搭都營淺草線至「人形町站」，步行約 5 分鐘。東京超人氣強運厄除、招財神社，可於「錢洗井」洗淨硬幣與紙鈔祈求財運。' },
+                        { id: 'd5-2', time: '13:30', type: '景點', title: '豪德寺（招財貓發源地）', location: '豪德寺 東京', note: '位於世田谷區，以成千上萬隻白色招財貓（招福貓）聞名，境內氛圍清幽。交通：小田急線「豪德寺站」步行約 15 分鐘，或東急世田谷線「宮の坂站」步行約 5 分鐘。' },
+                        { id: 'd5-2b', time: '15:00', type: '購物', title: '下北澤 / 澀谷 / 表參道逛街', location: '表參道 東京', note: '豪德寺回市區途中非常順路下北澤、澀谷或表參道，自由安排選物購物。' },
+                        { id: 'd5-2c', time: '16:30', type: '購物', title: 'DARUMA STORE -Tokyo-（達摩毛線）', location: 'Oike Bldg., 2 Chome-6-1 Ebisunishi, Shibuya, Tokyo 150-0021', note: '營業時間：週一～週六 10:30～18:00（週日公休）｜電話：+81 3-3464-0556。日本知名手工毛線品牌 DARUMA 直營店，位於惠比壽站附近，逛完澀谷順路過來超剛好！' },
+                        { id: 'd5-3', time: '18:00', type: '餐飲', title: '銀座晚餐 ＆ 東京站伴手禮採買', location: '銀座 東京', note: '確認 60 天前預約的餐廳時間與地址；伴手禮也可於東京站或 Day 6 早上補齊。' }
+                    ]
+                },
+                {
+                    id: 'day6',
+                    shortDate: '2/18',
+                    weekday: '週四',
+                    fullDate: '2027/02/18 (週四)',
+                    theme: '返程',
+                    items: [
+                        { id: 'd6-1', time: '10:00', type: '住宿', title: '退房並寄放行李', location: 'Other Space Asakusa, 3 Chome-4-10 Asakusa, Taito City, Tokyo', note: '確認護照、充電器與免稅收據皆已收好。' },
+                        { id: 'd6-2', time: '11:00', type: '購物', title: '上野 / 淺草最後巡禮', location: '上野 阿美橫丁', note: '最後補貨與享用午餐。' },
+                        { id: 'd6-3', time: '14:30', type: '交通', title: '前往成田機場 T2', location: '成田機場第二航廈', note: '領取行李後搭車前往機場，預留時間報到與逛免稅店。' },
+                        { id: 'd6-4', time: '18:05', type: '交通', title: '成田 T2 起飛（JL809）', location: '成田機場第二航廈', note: '日本航空 JL809｜波音 767 經濟艙 N，航程 4h10m。' },
+                        { id: 'd6-5', time: '21:15', type: '交通', title: '抵達台北桃園 T2', location: '桃園國際機場第二航廈', note: '平安抵達台灣，結束愉快的東京自由行！' }
+                    ]
+                }
+            ],
+            todos: [
+                { id: 't-1', text: '預約 Peter Luger 牛排店（惠比壽，60 天前開放）', done: false },
+                { id: 't-2', text: '確認江之電一日券 / Suica 餘額（鎌倉用）', done: false },
+                { id: 't-3', text: '準備箱根周遊券與浪漫特快劃位', done: false },
+                { id: 't-4', text: '確認 iPhone Suica 餘額與綁定信用卡', done: false },
+                { id: 't-5', text: '日本航空 JL8664 / JL809 線上 Check-in 選位', done: false },
+                { id: 't-6', text: '淺草 Other Space 酒店訂房確認（5 晚 TWD 16,017）', done: true },
+                { id: 't-7', text: '購買日本 eSIM / 上網卡與旅遊平安險', done: false }
+            ],
+            expenses: [
+                { id: 'e-1', title: '淺草 Other Space 酒店（5 晚實付）', category: '住宿', amount: 16017, currency: 'TWD', date: '2026/12/18' },
+                { id: 'e-2', title: '日本航空來回機票 JL8664 / JL809（2 張）', category: '交通', amount: 33270, currency: 'TWD', date: '2026/12/18' }
+            ],
+            shopping: [
+                { id: 's-1', name: '川越限定吉伊卡哇周邊', category: '吉伊卡哇', store: 'MOGUMOGU 本舖 川越店', price: 3000, note: '菓子屋橫丁一帶，09:30 開門', image: '', url: '', done: false },
+                { id: 's-2', name: '鎌倉大佛・繡球花限定周邊', category: '吉伊卡哇', store: 'MOGUMOGU 本舖 鎌倉店', price: 3500, note: '2026/12/21 新開幕第 4 號店', image: '', url: '', done: false },
+                { id: 's-3', name: '毛線 / 手工藝材料', category: '手工藝', store: 'Okadaya Shinjuku', price: 4000, note: 'Day 4 回新宿後順路採買', image: '', url: '', done: false },
+                { id: 's-4', name: 'G-SHOCK GMC-2500-1A8JF 手錶', category: '服飾', store: 'Bic Camera / Yodobashi / G-SHOCK STORE', price: 37400, note: '2026/11 新款，含稅 ¥37,400（尺寸 46.7×43.8×12.9mm），可留意免稅優惠', image: '', url: 'https://www.casio.com/jp/watches/gshock/product.GMC-2500-1A8/', done: false }
+            ]
+        };
+        // 切換主要分頁 (行程 / 航班住宿 / 待辦 / 戰利品 / 記帳)
+        function switchMainTab(tabName) {
+            ['itinerary', 'booking', 'todo', 'shopping', 'budget'].forEach(name => {
+                document.getElementById(`tab-${name}`).classList.add('hidden');
+                const btn = document.getElementById(`nav-${name}`);
+                btn.classList.remove('bg-white', 'text-ink', 'shadow-sm');
+                btn.classList.add('text-muted');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.add('bg-white', 'text-ink', 'shadow-sm');
+            activeBtn.classList.remove('text-muted');
+        }
+
+        // 一鍵複製文字（相容 iframe 環境）
+        function copyText(text, successMsg = '已複製到剪貼簿') {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('複製失敗，請手動選取複製');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 類型標籤配色
+        const TYPE_STYLES = {
+            '景點': 'bg-sage-light text-sage-dark border-sage/30',
+            '交通': 'bg-stone-100 text-stone-700 border-stone-200',
+            '餐飲': 'bg-amber-50 text-amber-800 border-amber-200',
+            '住宿': 'bg-wood-light text-ink border-wood/60',
+            '購物': 'bg-rose-50 text-rose-800 border-rose-200'
+        };
+
+        let appData = null;
+        let currentDayId = 'day1';
+
+        // 從 localStorage 讀取資料（強化欄位防護，避免重整後部分資料遺失）
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appData = {
+                        exchangeRate: typeof parsed.exchangeRate === 'number' ? parsed.exchangeRate : DEFAULT_DATA.exchangeRate,
+                        days: Array.isArray(parsed.days) && parsed.days.length > 0 ? parsed.days : JSON.parse(JSON.stringify(DEFAULT_DATA.days)),
+                        todos: Array.isArray(parsed.todos) ? parsed.todos : JSON.parse(JSON.stringify(DEFAULT_DATA.todos)),
+                        expenses: Array.isArray(parsed.expenses) ? parsed.expenses : JSON.parse(JSON.stringify(DEFAULT_DATA.expenses)),
+                        shopping: Array.isArray(parsed.shopping) ? parsed.shopping : JSON.parse(JSON.stringify(DEFAULT_DATA.shopping))
+                    };
+                } else {
+                    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                }
+            } catch (e) {
+                console.error('讀取資料失敗，使用預設值', e);
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+        }
+
+        // 儲存至 localStorage（加入寫入驗證與明確錯誤提示）
+        function saveData() {
+            try {
+                const serialized = JSON.stringify(appData);
+                localStorage.setItem(STORAGE_KEY, serialized);
+                // 立即回讀驗證是否確實寫入成功
+                const verify = localStorage.getItem(STORAGE_KEY);
+                if (!verify || verify.length === 0) {
+                    throw new Error('Write verification failed');
+                }
+                return true;
+            } catch (e) {
+                console.error('儲存資料失敗:', e);
+                showToast('⚠️ 瀏覽器阻擋儲存或空間已滿（請點頁尾「匯出 JSON」備份）');
+                return false;
+            }
+        }
+
+        // 顯示輕量提示訊息
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        // 渲染日期分頁籤
+        function renderDayTabs() {
+            const container = document.getElementById('day-tabs');
+            container.innerHTML = appData.days.map((day, idx) => {
+                const isActive = day.id === currentDayId;
+                return `
+                    <button onclick="selectDay('${day.id}')" class="flex-shrink-0 px-4 py-2.5 rounded-2xl border text-left transition-all duration-200 ${
+                        isActive
+                            ? 'bg-sage text-white border-sage shadow-sm'
+                            : 'bg-white text-ink border-borderline hover:border-sage/50'
+                    }">
+                        <div class="text-[11px] opacity-85 font-medium">DAY ${idx + 1} · ${day.shortDate} (${day.weekday})</div>
+                        <div class="font-serif text-sm font-semibold mt-0.5 whitespace-nowrap">${day.theme}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 選擇特定日期
+        function selectDay(dayId) {
+            currentDayId = dayId;
+            renderDayTabs();
+            renderTimeline();
+        }
+
+        // 渲染當日時間軸
+        function renderTimeline() {
+            const day = appData.days.find(d => d.id === currentDayId);
+            if (!day) return;
+
+            document.getElementById('current-day-date').textContent = day.fullDate;
+            document.getElementById('current-day-theme').textContent = day.theme;
+
+            const container = document.getElementById('timeline-container');
+            // 依時間排序
+            const sortedItems = [...day.items].sort((a, b) => a.time.localeCompare(b.time));
+
+            if (sortedItems.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-dashed border-borderline p-10 text-center">
+                        <i class="ph ph-compass text-3xl text-wood mb-2"></i>
+                        <p class="text-sm text-muted">這一天還沒有安排行程，點擊右上角「新增行程」開始規劃吧！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = sortedItems.map(item => {
+                const badgeClass = TYPE_STYLES[item.type] || 'bg-stone-100 text-stone-700 border-stone-200';
+                const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.location)}`;
+
+                return `
+                    <div class="timeline-item relative pl-12">
+                        <!-- 時間軸圓點與連接線 -->
+                        <div class="timeline-line"></div>
+                        <div class="absolute left-[13px] top-6 w-3.5 h-3.5 rounded-full bg-paper border-2 border-sage z-10"></div>
+
+                        <!-- 行程卡片 -->
+                        <div class="bg-white rounded-2xl p-5 border border-borderline hover:border-wood transition-colors shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                                        <span class="font-mono text-sm font-medium text-sage-dark bg-sage-light/70 px-2.5 py-0.5 rounded-md">${item.time}</span>
+                                        <span class="text-xs px-2.5 py-0.5 rounded-full border font-medium ${badgeClass}">${item.type}</span>
+                                    </div>
+                                    <h3 class="font-serif text-lg font-semibold text-ink mb-1">${escapeHtml(item.title)}</h3>
+                                    <div class="flex items-center gap-1.5 text-xs text-muted mb-2">
+                                        <i class="ph ph-map-pin text-sage"></i>
+                                        <span>${escapeHtml(item.location)}</span>
+                                    </div>
+                                    ${item.note ? `<p class="text-sm text-muted/90 bg-paper/80 rounded-xl px-3 py-2 border border-borderline/60 leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
+                                </div>
+
+                                <!-- 操作按鈕區 -->
+                                <div class="flex sm:flex-col items-center sm:items-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-borderline/60">
+                                    <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 text-xs font-medium text-sage-dark bg-sage-light hover:bg-sage hover:text-white px-3 py-1.5 rounded-full transition-colors whitespace-nowrap">
+                                        <i class="ph ph-navigation-arrow"></i> 導航
+                                    </a>
+                                    <div class="flex items-center gap-1 ml-auto sm:ml-0">
+                                        <button onclick="openItemModal('${item.id}')" title="編輯" class="p-1.5 text-muted hover:text-ink hover:bg-paper rounded-lg transition-colors">
+                                            <i class="ph ph-pencil-simple text-base"></i>
+                                        </button>
+                                        <button onclick="deleteItem('${item.id}')" title="刪除" class="p-1.5 text-muted hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                                            <i class="ph ph-trash text-base"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 開啟新增 / 編輯行程 Modal
+        function openItemModal(itemId = null) {
+            const modal = document.getElementById('item-modal');
+            const daySelect = document.getElementById('item-day');
+            daySelect.innerHTML = appData.days.map((d, i) => `<option value="${d.id}">Day ${i+1} (${d.shortDate}) ${d.theme}</option>`).join('');
+
+            if (itemId) {
+                const day = appData.days.find(d => d.id === currentDayId);
+                const item = day.items.find(i => i.id === itemId);
+                if (!item) return;
+                document.getElementById('modal-title').textContent = '編輯行程';
+                document.getElementById('item-id').value = item.id;
+                daySelect.value = currentDayId;
+                document.getElementById('item-time').value = item.time;
+                document.getElementById('item-type').value = item.type;
+                document.getElementById('item-title').value = item.title;
+                document.getElementById('item-location').value = item.location;
+                document.getElementById('item-note').value = item.note || '';
+            } else {
+                document.getElementById('modal-title').textContent = '新增行程';
+                document.getElementById('item-id').value = '';
+                daySelect.value = currentDayId;
+                document.getElementById('item-time').value = '10:00';
+                document.getElementById('item-type').value = '景點';
+                document.getElementById('item-title').value = '';
+                document.getElementById('item-location').value = '';
+                document.getElementById('item-note').value = '';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeItemModal() {
+            document.getElementById('item-modal').classList.add('hidden');
+        }
+
+        // 儲存新增 / 編輯的行程
+        function saveItem(event) {
+            event.preventDefault();
+            const id = document.getElementById('item-id').value;
+            const targetDayId = document.getElementById('item-day').value;
+            const newItem = {
+                id: id || 'item-' + Date.now(),
+                time: document.getElementById('item-time').value,
+                type: document.getElementById('item-type').value,
+                title: document.getElementById('item-title').value.trim(),
+                location: document.getElementById('item-location').value.trim(),
+                note: document.getElementById('item-note').value.trim()
+            };
+
+            if (id) {
+                // 先從原本的日期移除（支援跨日移動）
+                appData.days.forEach(d => {
+                    d.items = d.items.filter(i => i.id !== id);
+                });
+            }
+            const targetDay = appData.days.find(d => d.id === targetDayId);
+            if (targetDay) {
+                targetDay.items.push(newItem);
+            }
+
+            currentDayId = targetDayId;
+            saveData();
+            renderDayTabs();
+            renderTimeline();
+            closeItemModal();
+            showToast(id ? '行程已更新' : '已新增行程');
+        }
+
+        // 刪除行程
+        function deleteItem(itemId) {
+            const day = appData.days.find(d => d.id === currentDayId);
+            if (!day) return;
+            day.items = day.items.filter(i => i.id !== itemId);
+            saveData();
+            renderTimeline();
+            showToast('已刪除該筆行程');
+        }
+
+        // ==================== 待辦清單邏輯 ====================
+        function renderTodos() {
+            const list = document.getElementById('todo-list');
+            const total = appData.todos.length;
+            const doneCount = appData.todos.filter(t => t.done).length;
+            const percent = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+
+            document.getElementById('todo-progress-text').textContent = `${doneCount} / ${total} (${percent}%)`;
+            document.getElementById('todo-progress-bar').style.width = `${percent}%`;
+
+            if (total === 0) {
+                list.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-borderline p-8 text-center text-sm text-muted">目前沒有待辦事項</div>`;
+                return;
+            }
+
+            list.innerHTML = appData.todos.map(todo => `
+                <div class="flex items-center justify-between gap-3 bg-white border border-borderline rounded-xl px-4 py-3 transition-all ${todo.done ? 'opacity-60 bg-paper/50' : ''}">
+                    <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+                        <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleTodo('${todo.id}')"
+                            class="w-4 h-4 rounded accent-sage border-borderline cursor-pointer">
+                        <span class="text-sm ${todo.done ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(todo.text)}</span>
+                    </label>
+                    <button onclick="deleteTodo('${todo.id}')" class="text-muted hover:text-red-600 p-1 rounded-lg transition-colors" title="刪除">
+                        <i class="ph ph-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addTodo(event) {
+            event.preventDefault();
+            const input = document.getElementById('todo-input');
+            const text = input.value.trim();
+            if (!text) return;
+            appData.todos.unshift({ id: 't-' + Date.now(), text, done: false });
+            input.value = '';
+            saveData();
+            renderTodos();
+            showToast('已新增待辦項目');
+        }
+
+        function toggleTodo(id) {
+            const todo = appData.todos.find(t => t.id === id);
+            if (todo) {
+                todo.done = !todo.done;
+                saveData();
+                renderTodos();
+            }
+        }
+
+        function deleteTodo(id) {
+            appData.todos = appData.todos.filter(t => t.id !== id);
+            saveData();
+            renderTodos();
+        }
+
+        // ==================== 戰利品清單邏輯 ====================
+        function renderShopping() {
+            if (!Array.isArray(appData.shopping)) {
+                appData.shopping = JSON.parse(JSON.stringify(DEFAULT_DATA.shopping));
+            }
+            const list = document.getElementById('shopping-list');
+            const total = appData.shopping.length;
+            const doneCount = appData.shopping.filter(item => item.done).length;
+            const totalBudget = appData.shopping.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+
+            document.getElementById('shopping-count-text').textContent = `${doneCount} / ${total}`;
+            document.getElementById('shopping-budget-text').textContent = `¥ ${Math.round(totalBudget).toLocaleString()}`;
+
+            if (total === 0) {
+                list.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-borderline p-8 text-center text-sm text-muted">目前還沒有加入任何戰利品</div>`;
+                return;
+            }
+
+            list.innerHTML = appData.shopping.map(item => `
+                <div class="flex items-start justify-between gap-3 bg-white border border-borderline rounded-2xl p-4 transition-all ${item.done ? 'opacity-60 bg-paper/50' : ''}">
+                    <label class="flex items-start gap-3 flex-1 cursor-pointer select-none min-w-0">
+                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleShoppingItem('${item.id}')"
+                            class="w-4 h-4 mt-1 rounded accent-sage border-borderline cursor-pointer flex-shrink-0">
+                        ${item.image ? `
+                        <button type="button" onclick="event.preventDefault(); event.stopPropagation(); openImageModal('${escapeHtml(item.image)}', '${escapeHtml(item.name)}')"
+                            class="flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden border border-borderline bg-paper hover:opacity-90 transition-opacity" title="點擊放大給店員看">
+                            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/120x120/F0EAE4/777777?text=No+Image'">
+                        </button>` : ''}
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm font-medium ${item.done ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(item.name)}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-wood-light text-ink/80">${escapeHtml(item.category)}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted mt-1">
+                                ${item.store ? `<span><i class="ph ph-storefront text-sage mr-0.5"></i>${escapeHtml(item.store)}</span>` : ''}
+                                ${item.price > 0 ? `<span class="font-mono text-sage-dark">≈ ¥ ${Number(item.price).toLocaleString()}</span>` : ''}
+                                ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-0.5 text-sage-dark hover:underline"><i class="ph ph-link"></i> 商品頁</a>` : ''}
+                            </div>
+                            ${item.note ? `<p class="text-xs text-muted/90 mt-1">${escapeHtml(item.note)}</p>` : ''}
+                        </div>
+                    </label>
+                    <div class="flex items-center gap-0.5 flex-shrink-0">
+                        <button onclick="openShoppingEditModal('${item.id}')" class="text-muted hover:text-ink p-1.5 rounded-lg transition-colors" title="編輯">
+                            <i class="ph ph-pencil-simple"></i>
+                        </button>
+                        <button onclick="deleteShoppingItem('${item.id}')" class="text-muted hover:text-red-600 p-1.5 rounded-lg transition-colors" title="刪除">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openShoppingEditModal(id) {
+            const item = appData.shopping.find(s => s.id === id);
+            if (!item) return;
+            document.getElementById('edit-shop-id').value = item.id;
+            document.getElementById('edit-shop-name').value = item.name || '';
+            document.getElementById('edit-shop-category').value = item.category || '其他';
+            document.getElementById('edit-shop-price').value = item.price || '';
+            document.getElementById('edit-shop-store').value = item.store || '';
+            document.getElementById('edit-shop-image').value = item.image || '';
+            document.getElementById('edit-shop-url').value = item.url || '';
+            document.getElementById('edit-shop-note').value = item.note || '';
+            document.getElementById('shopping-edit-modal').classList.remove('hidden');
+        }
+
+        function closeShoppingEditModal() {
+            document.getElementById('shopping-edit-modal').classList.add('hidden');
+        }
+
+        function saveShoppingEdit(event) {
+            event.preventDefault();
+            const id = document.getElementById('edit-shop-id').value;
+            const item = appData.shopping.find(s => s.id === id);
+            if (!item) return;
+
+            item.name = document.getElementById('edit-shop-name').value.trim();
+            item.category = document.getElementById('edit-shop-category').value;
+            item.price = parseFloat(document.getElementById('edit-shop-price').value) || 0;
+            item.store = document.getElementById('edit-shop-store').value.trim();
+            item.image = document.getElementById('edit-shop-image').value.trim();
+            item.url = document.getElementById('edit-shop-url').value.trim();
+            item.note = document.getElementById('edit-shop-note').value.trim();
+
+            saveData();
+            renderShopping();
+            closeShoppingEditModal();
+            showToast('戰利品已更新');
+        }
+
+        function openImageModal(src, title) {
+            document.getElementById('image-modal-src').src = src;
+            document.getElementById('image-modal-title').textContent = title || '商品照片';
+            document.getElementById('image-modal').classList.remove('hidden');
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+            document.getElementById('image-modal-src').src = '';
+        }
+
+        function addShoppingItem(event) {
+            event.preventDefault();
+            if (!Array.isArray(appData.shopping)) appData.shopping = [];
+            const name = document.getElementById('shop-name').value.trim();
+            const category = document.getElementById('shop-category').value;
+            const store = document.getElementById('shop-store').value.trim();
+            const price = parseFloat(document.getElementById('shop-price').value) || 0;
+            const image = document.getElementById('shop-image').value.trim();
+            const note = document.getElementById('shop-note').value.trim();
+            if (!name) return;
+
+            appData.shopping.unshift({
+                id: 's-' + Date.now(),
+                name,
+                category,
+                store,
+                price,
+                image,
+                url: '',
+                note,
+                done: false
+            });
+
+            document.getElementById('shop-name').value = '';
+            document.getElementById('shop-store').value = '';
+            document.getElementById('shop-price').value = '';
+            document.getElementById('shop-image').value = '';
+            document.getElementById('shop-note').value = '';
+            saveData();
+            renderShopping();
+            showToast('已加入戰利品清單');
+        }
+
+        function toggleShoppingItem(id) {
+            const item = appData.shopping.find(s => s.id === id);
+            if (item) {
+                item.done = !item.done;
+                saveData();
+                renderShopping();
+            }
+        }
+
+        function deleteShoppingItem(id) {
+            appData.shopping = appData.shopping.filter(s => s.id !== id);
+            saveData();
+            renderShopping();
+        }
+
+        // ==================== 匯率與記帳邏輯 ====================
+        function updateExchangeRate(val) {
+            const rate = parseFloat(val);
+            if (!isNaN(rate) && rate > 0) {
+                appData.exchangeRate = rate;
+                saveData();
+                renderExpenses();
+                showToast(`匯率已更新為 1 JPY = ${rate} TWD`);
+            }
+        }
+
+        function renderExpenses() {
+            const rate = appData.exchangeRate || 0.215;
+            document.getElementById('exchange-rate-input').value = rate;
+
+            let totalTwd = 0;
+            let totalJpy = 0;
+
+            appData.expenses.forEach(exp => {
+                if (exp.currency === 'JPY') {
+                    totalJpy += exp.amount;
+                    totalTwd += exp.amount * rate;
+                } else {
+                    totalTwd += exp.amount;
+                    totalJpy += exp.amount / rate;
+                }
+            });
+
+            document.getElementById('total-twd').textContent = `NT$ ${Math.round(totalTwd).toLocaleString()}`;
+            document.getElementById('total-jpy').textContent = `¥ ${Math.round(totalJpy).toLocaleString()}`;
+            document.getElementById('expense-count').textContent = `${appData.expenses.length} 筆紀錄`;
+
+            const list = document.getElementById('expense-list');
+            if (appData.expenses.length === 0) {
+                list.innerHTML = `<div class="p-8 text-center text-sm text-muted">尚未新增任何消費紀錄</div>`;
+                return;
+            }
+
+            list.innerHTML = appData.expenses.map(exp => {
+                const convertedText = exp.currency === 'JPY'
+                    ? `≈ NT$ ${Math.round(exp.amount * rate).toLocaleString()}`
+                    : `≈ ¥ ${Math.round(exp.amount / rate).toLocaleString()}`;
+                const originalText = exp.currency === 'JPY'
+                    ? `¥ ${Number(exp.amount).toLocaleString()}`
+                    : `NT$ ${Number(exp.amount).toLocaleString()}`;
+
+                return `
+                    <div class="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-paper/40 transition-colors">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-medium text-ink truncate">${escapeHtml(exp.title)}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-wood-light text-ink/80 flex-shrink-0">${exp.category}</span>
+                            </div>
+                            <p class="text-xs text-muted mt-0.5">${exp.date || ''}</p>
+                        </div>
+                        <div class="text-right flex items-center gap-4">
+                            <div>
+                                <div class="text-sm font-semibold text-ink font-mono">${originalText}</div>
+                                <div class="text-[11px] text-muted font-mono">${convertedText}</div>
+                            </div>
+                            <button onclick="deleteExpense('${exp.id}')" class="text-muted hover:text-red-600 p-1 rounded-lg transition-colors" title="刪除">
+                                <i class="ph ph-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addExpense(event) {
+            event.preventDefault();
+            const title = document.getElementById('exp-title').value.trim();
+            const category = document.getElementById('exp-category').value;
+            const amount = parseFloat(document.getElementById('exp-amount').value);
+            const currency = document.getElementById('exp-currency').value;
+            if (!title || isNaN(amount) || amount <= 0) return;
+
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+
+            appData.expenses.unshift({
+                id: 'e-' + Date.now(),
+                title,
+                category,
+                amount,
+                currency,
+                date: dateStr
+            });
+
+            document.getElementById('exp-title').value = '';
+            document.getElementById('exp-amount').value = '';
+            saveData();
+            renderExpenses();
+            showToast('已新增消費紀錄');
+        }
+
+        function deleteExpense(id) {
+            appData.expenses = appData.expenses.filter(e => e.id !== id);
+            saveData();
+            renderExpenses();
+        }
+
+        // ==================== 匯出 / 匯入 / 重設 ====================
+        function exportData() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '2027-japan-trip-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('已匯出 JSON 備份檔');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.days)) {
+                        appData = parsed;
+                        currentDayId = appData.days[0].id;
+                        saveData();
+                        renderAll();
+                        showToast('備份匯入成功！');
+                    } else {
+                        showToast('檔案格式不正確');
+                    }
+                } catch (err) {
+                    showToast('無法解析 JSON 檔案');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            currentDayId = 'day1';
+            saveData();
+            renderAll();
+            closeResetModal();
+            showToast('已重設為預設行程資料');
+        }
+
+        // XSS 防護
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+
+        function renderAll() {
+            renderDayTabs();
+            renderTimeline();
+            renderTodos();
+            renderShopping();
+            renderExpenses();
+        }
+
+        // 啟動應用程式
+        window.onload = function() {
+            loadData();
+            renderAll();
+        };
+    </script>
+</body>
+</html>
